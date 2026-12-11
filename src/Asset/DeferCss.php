@@ -96,8 +96,11 @@ class DeferCss {
     $all_css = $resolver->getCssAssets($assets, false);
 
     foreach ($all_css as $key => $entry) {
-      $all_css[str_replace('core/../' , '', $key)] = $entry;
-      unset($all_css[$key]);
+      $normalized_key = str_replace('core/../', '', $key);
+      if ($normalized_key !== $key) {
+        $all_css[$normalized_key] = $entry;
+        unset($all_css[$key]);
+      }
     }
 
     $output = [];
